@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>MATH FIT | 나에게 맞는 수학 교재 찾기</title>
+<style>
+:root{--blue:#2563eb;--deep:#1d4ed8;--pale:#eff6ff;--ink:#172554;--muted:#64748b;--line:#dbeafe;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eff6ff 0,#f8fbff 340px,#f8fafc 100%);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#172554}
+.wrap{max-width:850px;margin:auto;padding:28px 18px 60px}.hero{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:white;border-radius:26px;padding:30px 28px;box-shadow:0 14px 35px #1d4ed82b}
+.logo{font-size:13px;font-weight:800;letter-spacing:2px;opacity:.9}.hero h1{font-size:34px;margin:8px 0 4px}.hero p{margin:0;opacity:.92}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 25px #1e40af0b}
+h2{font-size:19px;margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}.field select,.field input{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:13px 12px;font-size:16px;background:#fff;color:#172554;outline:none}.field select:focus,.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}.hint{font-size:12px;color:var(--muted);margin-top:6px}.actions{display:flex;gap:10px;margin-top:20px}.btn{border:0;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:800;cursor:pointer}.primary{background:var(--blue);color:white;flex:1}.secondary{background:#eff6ff;color:#1d4ed8}.error{color:#dc2626;font-size:13px;margin-top:10px;min-height:18px}.result{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#eff6ff;border-radius:14px;padding:14px}.stat small{display:block;color:#64748b;font-weight:700}.stat strong{display:block;font-size:22px;margin-top:5px;color:#1d4ed8}.analysis{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;line-height:1.7;margin:16px 0}.books{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.book{border:1px solid #dbeafe;border-radius:15px;padding:15px;text-align:left;background:white;cursor:pointer;transition:.15s}.book:hover{border-color:#60a5fa;background:#f8fbff;transform:translateY(-1px)}.book .tag{font-size:11px;color:#2563eb;font-weight:800}.book strong{display:block;font-size:16px;margin:6px 0}.book small{color:#64748b}.modal{display:none;position:fixed;inset:0;background:#0f172a88;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:white;border-radius:20px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow:auto}.modalbox h3{font-size:22px;margin:8px 0}.modalbox p{line-height:1.7;color:#475569}.modalbox h4{margin:18px 0 5px}.close{float:right;border:0;background:#eff6ff;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700}.foot{text-align:center;color:#94a3b8;font-size:12px;margin-top:24px}
+@media(max-width:600px){.wrap{padding:16px 12px 40px}.hero{padding:24px 20px}.hero h1{font-size:29px}.panel{padding:19px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.books{grid-template-columns:1fr}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="logo">MATH FIT</div><h1>나에게 맞는 수학 교재 찾기</h1><p>학습 성적을 분석하고 지금 필요한 교재를 추천해 드려요.</p></header>
+<section class="panel">
+<h2>나의 학습 정보 입력</h2>
+<div class="grid">
+<div class="field"><label for="grade">학년</label><select id="grade"><option value="1">고1</option><option value="2">고2</option><option value="3">고3</option></select></div>
+<div class="field"><label for="subject">과목</label><select id="subject"></select></div>
+<div class="field"><label for="mock">모의고사 등급</label><input id="mock" type="number" min="1" max="9" step="1" placeholder="1~9등급"><div class="hint">최근 모의고사 수학 등급을 입력하세요.</div></div>
+<div class="field"><label for="school">내신 등급</label><input id="school" type="number" min="1" max="5" step="0.1" placeholder="1.0~5.0"><div class="hint">5등급제 내신 등급을 입력하세요.</div></div>
+</div>
+<div class="actions"><button class="btn primary" id="recommend">내 교재 추천받기</button><button class="btn secondary" id="reset">초기화</button></div><div class="error" id="error" aria-live="polite"></div>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<h2>나의 학습 분석 결과</h2><div class="stats"><div class="stat"><small>환산 내신</small><strong id="converted">-</strong></div><div class="stat"><small>등급 차이</small><strong id="difference">-</strong></div><div class="stat"><small>학습 수준</small><strong id="level">-</strong></div></div>
+<div class="analysis" id="analysis"></div><h2>추천 교재</h2><div class="books" id="books"></div>
+</section><div class="foot">MATH FIT · 수학 동아리 학습 교재 추천 프로그램</div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><button class="close" id="close">닫기 ✕</button><div class="tag" id="modalTag"></div><h3 id="modalTitle"></h3><p id="modalDesc"></p><h4>이렇게 활용해 보세요</h4><p id="modalUse"></p><h4>확인할 점</h4><p id="modalNote"></p></div></div>
+<script>
+const subjects={1:["공통수학1","공통수학2"],2:["대수","미적분Ⅰ","미적분Ⅱ"],3:["확률과 통계","기하"]};
+const data={
+"최상":{내신:["블랙라벨","고쟁이","일품","최강TOT"],모의고사:["마더텅","자이스토리","이해원 N제","드릴"],개념서:["수학의 정석 기본편","수학의 정석 실력편"]},
+"상":{내신:["쎈","1등급 만들기","마플 시너지","일품"],모의고사:["EBS 수능특강","자이스토리","마플 수능기출 총정리","EBS 수능완성"],개념서:["수학의 바이블"]},
+"중":{내신:["쎈","마플 교과서","RPM"],모의고사:["EBS 수능기출의 미래","자이스토리","EBS 수능특강"],개념서:["개념원리","개념쎈"]},
+"하":{내신:["라이트쎈","RPM","우공비 Q+Q 기본편"],모의고사:["EBS 올림포스","EBS 수능 기출의 미래","수능 기출의 바이블"],개념서:["개념원리"]},
+"최하":{내신:["베이직쎈","우공비 Q+Q 표준편","풍산자 반복수학"],모의고사:["EBS 50일 수학","EBS 올림포스","풍산자 필수유형"],개념서:["EBS 50일 수학","풍산자 개념유형"]}
+};
+const bands=[["최상",1,2],["상",2,3.6],["중",3.6,5.4],["하",5.4,7.2],["최하",7.2,9.01]];
+function level(n){return (bands.find(([name,a,b])=>n>=a&&n<b)||bands[4])[0]}
+function pick(arr,n=1){return arr.slice(0,n)}
+function subjectUpdate(){document.getElementById("subject").innerHTML=subjects[document.getElementById("grade").value].map(s=>`<option>${s}</option>`).join("")}
+document.getElementById("grade").addEventListener("change",subjectUpdate);subjectUpdate();
+function bookCard(name,cat,lvl){const b=document.createElement("button");b.className="book";b.type="button";b.innerHTML=`<span class="tag">${cat} · ${lvl} 수준</span><strong>${name}</strong><small>클릭해서 교재 활용 정보 보기 →</small>`;b.addEventListener("click",()=>openBook(name,cat,lvl));return b}
+function openBook(name,cat,lvl){const info=cat==="개념서"?["개념과 원리를 이해하고 기본기를 다지는 데 활용하는 교재 유형입니다.","개념을 읽은 뒤 대표 예제를 스스로 다시 풀고, 기본 문제로 이해 여부를 확인하세요.","실제 책의 최신판 목차와 현재 학교에서 배우는 과목 범위가 맞는지 확인하세요."]:cat==="내신"?["학교 시험 범위에 맞춰 단원별 문제 유형을 익히고 내신 대비에 활용하는 교재 유형입니다.","학교 진도에 맞춰 문제를 풀고, 틀린 문제는 개념 부족인지 계산 실수인지 원인을 구분해 정리하세요.","학교별 시험 범위와 교재의 단원 구성이 일치하는지 확인하세요."]:["모의고사 유형과 기출 문제를 연습하고 실전 문제 해결력을 기르는 데 활용하는 교재 유형입니다.","문제를 푼 뒤 해설을 통해 풀이 근거를 확인하고, 익숙해지면 시간을 정해 풀어 보세요.","교재의 발행 연도와 교육과정, 과목별 수록 범위를 확인하세요."];document.getElementById("modalTag").textContent=cat+" · "+lvl+" 수준";document.getElementById("modalTitle").textContent=name;document.getElementById("modalDesc").textContent=info[0];document.getElementById("modalUse").textContent=info[1];document.getElementById("modalNote").textContent=info[2];document.getElementById("modal").classList.add("show")}
+document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("show")});
+function addBooks(container,cat,lvl,count){pick(data[lvl][cat],count).forEach(n=>container.appendChild(bookCard(n,cat,lvl)))}
+document.getElementById("recommend").addEventListener("click",()=>{
+const m=Number(document.getElementById("mock").value),s=Number(document.getElementById("school").value),err=document.getElementById("error");err.textContent="";
+if(!Number.isInteger(m)||m<1||m>9||!Number.isFinite(s)||s<1||s>5||document.getElementById("school").value===""){err.textContent="모의고사는 1~9등급 정수, 내신은 1.0~5.0 범위로 입력해 주세요.";return}
+const converted=s*1.8,D=Math.abs(m-converted),avg=(m+converted)/2;let msg="",list=document.getElementById("books");list.innerHTML="";
+if(D<2){const lv=level(avg);addBooks(list,"개념서",lv,1);addBooks(list,"내신",lv,1);addBooks(list,"모의고사",lv,1);msg=`두 성적의 차이가 ${D.toFixed(1)}등급으로 크지 않아 평균 수준인 ${avg.toFixed(2)}를 기준으로 분석했어요. 개념을 점검하고 내신 및 모의고사 유형을 함께 학습하는 구성을 추천합니다.`;document.getElementById("level").textContent=lv}
+else if(D<5){const ml=level(m),sl=level(converted);addBooks(list,"모의고사",ml,3);addBooks(list,"내신",sl,3);msg=`두 성적의 차이가 ${D.toFixed(1)}등급으로 나타났어요. 모의고사 수준(${ml})과 환산 내신 수준(${sl})을 따로 분석해 각 영역에 맞는 교재를 추천합니다.`;document.getElementById("level").textContent=`모의 ${ml} / 내신 ${sl}`}
+else{const lv=level(Math.min(m,converted)),weak=level(Math.max(m,converted));addBooks(list,"개념서",weak,1);addBooks(list,"내신",lv,1);addBooks(list,"모의고사",lv,1);msg=`두 성적의 차이가 ${D.toFixed(1)}등급으로 크게 나타나요. 기초 개념을 점검하면서 성적이 더 낮은 영역(등급 숫자가 큰 영역)을 중심으로 보완할 수 있도록 구성했어요.`;document.getElementById("level").textContent=`차이 큼 · ${weak}/${lv}`}
+document.getElementById("converted").textContent=converted.toFixed(2)+"등급";document.getElementById("difference").textContent=D.toFixed(2)+"등급";document.getElementById("analysis").textContent=msg;document.getElementById("result").style.display="block";document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("reset").addEventListener("click",()=>{document.getElementById("mock").value="";document.getElementById("school").value="";document.getElementById("error").textContent="";document.getElementById("result").style.display="none";document.getElementById("modal").classList.remove("show")});
+</script>
+</body></html>
